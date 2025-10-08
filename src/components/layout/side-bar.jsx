@@ -3,10 +3,15 @@ import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { PiSquaresFour } from "react-icons/pi";
 import { IoExitOutline, IoCompassOutline } from "react-icons/io5";
+import { FiUser } from "react-icons/fi";
 import { AiOutlineSlackSquare } from "react-icons/ai";
-import { FiMinus, FiUsers, FiTarget } from "react-icons/fi";
-import { LuUser } from "react-icons/lu";
-import { SlSettings } from "react-icons/sl";
+import { FiMinus, FiTarget } from "react-icons/fi";
+import { FiSlack } from "react-icons/fi";
+import { TbSettings } from "react-icons/tb";
+import { LiaBandcamp } from "react-icons/lia";
+
+import { LuUsers } from "react-icons/lu";
+
 import { MdKeyboardArrowRight, MdKeyboardArrowDown } from "react-icons/md";
 import { RiGlobalLine } from "react-icons/ri";
 
@@ -36,18 +41,18 @@ export default function Sidebar({ open }) {
     { name: "Dashboard", path: "/dashboard", icon: <PiSquaresFour /> },
     {
       name: "Catalog",
-      icon: <AiOutlineSlackSquare />,
+      icon: <FiSlack />,
       children: [
-        {  name: "Products", path: "/dashboard/products" },
-        {  name: "Categories", path: "/catalog/categories" },
-        {  name: "Attributes", path: "/catalog/attributes" },
+        { name: "Products", path: "/dashboard/products" },
+        { name: "Categories", path: "/catalog/categories" },
+        { name: "Attributes", path: "/catalog/attributes" },
         { name: "Coupons", path: "/catalog/coupons" },
       ],
     },
-    { name: "Customers", path: "/customers", icon: <FiUsers /> },
-    { name: "Orders", path: "/orders", icon: <IoCompassOutline /> },
-    { name: "Our Staff", path: "/staff", icon: <LuUser /> },
-    { name: "Settings", path: "/settings", icon: <SlSettings /> },
+    { name: "Customers", path: "/customers", icon: <LuUsers /> },
+    { name: "Orders", path: "/orders", icon: <LiaBandcamp /> },
+    { name: "Our Staff", path: "/staff", icon: <FiUser /> },
+    { name: "Settings", path: "/settings", icon: <TbSettings /> },
     {
       name: "International",
       icon: <RiGlobalLine />,
@@ -66,17 +71,17 @@ export default function Sidebar({ open }) {
       name: "Online Store",
       icon: <FiTarget />,
       children: [
-        {  name: "View Store", path: "/store/view" },
+        { name: "View Store", path: "/store/view" },
         {
           name: "Store Customization",
           path: "/store/customization",
         },
-        {  name: "Store Settings", path: "/store/settings" },
+        { name: "Store Settings", path: "/store/settings" },
       ],
     },
     {
       name: "Pages",
-      icon: <AiOutlineSlackSquare />,
+      icon: <FiSlack />,
       children: [
         {
           name: "Coming Soon",
@@ -88,20 +93,23 @@ export default function Sidebar({ open }) {
 
   return (
     <div
-      className={`fixed top-0 left-0 h-full bg-white shadow-lg z-40
+      className={`fixed top-0 left-0 h-full bg-white  z-40
         transition-all duration-300 ease-in-out flex flex-col overflow-hidden
         ${open ? "w-64" : "w-0"} hidden lg:flex`}
     >
       <div
-        className={`p-5 font-bold text-xl text-green-600 transition-opacity duration-300 ${
+        className={`py-4 px-3  font-bold text-xl text-green-600 transition-opacity duration-300 ${
           open ? "opacity-100" : "opacity-0"
         }`}
       >
-        Admin Panel
+        <img
+          src="/assets/download.svg"
+          className="h-[32px] w-[135px] cursor-pointer"
+        />
       </div>
 
-      <div className="flex-1 overflow-y-auto scrollbar-hide mt-4 px-2">
-        <ul className="space-y-2">
+      <div className="flex-1 overflow-y-auto scrollbar-hide mt-5 px-3">
+        <ul className="space-y-1.5">
           {menuItems.map((item) => {
             if (!item.children) {
               return (
@@ -114,7 +122,7 @@ export default function Sidebar({ open }) {
                   }`}
                   onClick={() => handleNavigate(item.path)}
                 >
-                  <span className="text-xl">{item.icon}</span>
+                  <span className="text-[23px]">{item.icon}</span>
                   <span
                     className={`ml-3 text-sm font-bold transition-all duration-300 ${
                       open ? "opacity-100" : "opacity-0"
@@ -135,7 +143,7 @@ export default function Sidebar({ open }) {
                     <div className="flex items-center">
                       <span className="text-xl text-gray-500">{item.icon}</span>
                       <span
-                        className={`ml-3 text-sm font-bold text-gray-500 transition-all duration-300 ${
+                        className={`ml-4 text-sm font-bold text-gray-500 transition-all duration-300 ${
                           open ? "opacity-100" : "opacity-0"
                         }`}
                       >
@@ -143,7 +151,7 @@ export default function Sidebar({ open }) {
                       </span>
                     </div>
                     {open && (
-                      <span className="text-gray-500 text-lg px-3 mr-auto my-auto">
+                      <span className="text-gray-500 text-lg px-3.5 mr-auto my-auto">
                         {isOpen ? (
                           <MdKeyboardArrowDown />
                         ) : (
@@ -154,7 +162,7 @@ export default function Sidebar({ open }) {
                   </div>
 
                   {isOpen && open && (
-                    <ul className="ml-5 mt-2 space-y-2 ">
+                    <ul className="ml-5 my-1 space-y-2 mb-7 ">
                       {item.children.map((child) => (
                         <li
                           key={`${item.name}-${child.name}`}
@@ -166,7 +174,9 @@ export default function Sidebar({ open }) {
                           onClick={() => handleNavigate(child.path)}
                         >
                           <div className="flex gap-1 my-auto text-start">
-                            <p className="my-auto">< FiMinus/></p>
+                            <p className="my-auto">
+                              <FiMinus />
+                            </p>
                             <p>{child.name}</p>
                           </div>
                         </li>

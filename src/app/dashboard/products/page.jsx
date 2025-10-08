@@ -2,12 +2,11 @@
 import { useState, useRef, useEffect } from "react";
 import { MdOutlineFileUpload, MdOutlineFileDownload } from "react-icons/md";
 import { FaRegEdit, FaRegFileCode, FaRegFileAlt } from "react-icons/fa";
-import { RiDeleteBin6Line } from "react-icons/ri";
 import { FiPlus } from "react-icons/fi";
 import AddProductButton from "@/app/(marketing)/components/addtocart";
 import BulkactionButton from "@/app/(marketing)/components/bulkaction";
-import Tableproduct from "@/app/components/Table-product/page";
 import DeleteProduct from "@/app/(marketing)/components/deleteproduct";
+import Tableproduct from "@/app/components/Table-product/page";
 
 export default function Products() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,34 +42,33 @@ export default function Products() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] max-w-[1350px] mx-auto py-3">
-      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 pb-8">
-        <h1 className="text-2xl font-bold text-gray-800">Products</h1>
-
-        <div className="flex flex-col xl:flex-row gap-2 items-center">
-          <div className="relative flex items-center gap-2" ref={dropdownRef}>
+    <div className="min-h-screen bg-[#f8f7f4] max-w-[1350px] mx-auto">
+      <div className="sm:flex sm:flex-col  lg:flex-row justify-between items-start lg:items-center  sm:gap-3 lg:gap-4 lg:py-8 py-3 ">
+        <h1 className="text-[23px] font-bold text-gray-800">Products</h1>
+        <div className="flex flex-col sm:flex-row  gap-2 items-center  pt-4 sm:pt-0">
+          <div className="relative mr-auto sm:mr-0 flex items-center gap-1.5" ref={dropdownRef}>
             <button
               onClick={() => {
                 setOpenExport((prev) => !prev);
                 setShowImport(false);
               }}
-              className="gap-1 items-center cursor-pointer bg-gray-100 border border-gray-200 flex px-3 py-2 rounded-md transition"
+              className="gap-1 items-center cursor-pointer bg-gray-100 hover:bg-white border border-gray-200 flex px-3 py-2 rounded-md transition"
             >
-              <MdOutlineFileUpload className="my-auto text-xs xl:text-sm text-gray-400" />
+              <MdOutlineFileUpload className="my-auto text-xs xl:text-sm  text-gray-400" />
               <p className="text-xs">Export</p>
             </button>
 
             {openExport && (
-              <div className="absolute left-0 top-0 mt-9 w-56 text-sm bg-white text-gray-500 border border-gray-200 rounded-md shadow-lg z-10">
+              <div className="absolute left-0 top-0 mt-9 w-56 text-sm bg-white text-gray-400 border border-gray-200 rounded-md shadow-lg z-10">
                 <button
                   onClick={() => handleExport("CSV")}
-                  className="w-full flex gap-3 px-4 py-2 text-sm hover:bg-gray-100"
+                  className="w-full cursor-pointer flex gap-3 px-4 py-2 text-sm mb-1 font-semibold hover:bg-gray-200 hover:text-green-500 duration-200"
                 >
                   <FaRegFileAlt /> <p>Export to CSV</p>
                 </button>
                 <button
                   onClick={() => handleExport("JSON")}
-                  className="w-full flex gap-3 px-4 py-2 text-sm hover:bg-gray-100"
+                  className="w-full cursor-pointer flex gap-3 px-4 py-2 text-sm  font-semibold hover:bg-gray-200  hover:text-green-500 duration-200"
                 >
                   <FaRegFileCode /> <p>Export to JSON</p>
                 </button>
@@ -83,9 +81,9 @@ export default function Products() {
                   setShowImport(true);
                   setOpenExport(false);
                 }}
-                className="gap-1 cursor-pointer bg-gray-100 border border-gray-200 flex px-3 py-2 rounded-md transition"
+                className="gap-1 cursor-pointer hover:bg-white bg-gray-100 border border-gray-200 flex px-3 py-2 rounded-md transition"
               >
-                <MdOutlineFileDownload className="my-auto text-xs xl:text-sm text-gray-400" />
+                <MdOutlineFileDownload className="my-auto text-xs xl:text-sm text-gray-400 " />
                 <p className="text-xs">Import</p>
               </button>
             )}
@@ -122,7 +120,7 @@ export default function Products() {
             )}
           </div>
 
-          <div className="flex flex-col xl:flex-row gap-2 w-full">
+          <div className="flex flex-col sm:flex-row gap-2 w-full">
             <BulkactionButton disabled={selectedProducts.length === 0} />
             <DeleteProduct disabled={selectedProducts.length === 0} />
             <AddProductButton />

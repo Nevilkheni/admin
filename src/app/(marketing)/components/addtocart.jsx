@@ -36,7 +36,7 @@ export default function AddProductButton() {
       <div>
         <button
           onClick={() => setOpen(true)}
-          className="gap-1 cursor-pointer w-full justify-center bg-[#14b8a6] px-4 py-2 text-white flex rounded-md hover:bg-teal-600 transition"
+          className="gap-1 cursor-pointer w-full  justify-center bg-[#14b8a6] px-4 py-2 text-white flex rounded-md hover:bg-teal-600 transition"
         >
           <MdAdd className="my-auto" />
           <p className="text-sm my-auto">Add Product</p>
@@ -61,28 +61,32 @@ export default function AddProductButton() {
                 Add your product and necessary information from here
               </p>
             </div>
-            <div className="flex  gap-10">
+            <div className="flex    gap-10">
               <select
                 value={selected}
                 onChange={(e) => setSelected(e.target.value)}
-                className="border text-sm   border-green-500 rounded-md flex p-2 pr-8 bg-white h-8  focus:outline-none"
+                className="border text-sm    border-green-500 rounded-md flex px-2 pr-8 bg-gray-100 h-8  focus:outline-none"
               >
                 {languages.map((lang) => (
-                  <option key={lang} value={lang}>
+                  <option
+                    key={lang}
+                    value={lang}
+                    className="text-center my-auto"
+                  >
                     {lang}
                   </option>
                 ))}
               </select>
               <button
                 onClick={() => setOpen(false)}
-                className="p-3 rounded-full bg-white text-red-600  shadow-sm "
+                className="p-3 rounded-full cursor-pointer  bg-white text-red-600  hover:bg-red-100 hover:text-black shadow-md  "
               >
                 <FiX size={15} />
               </button>
             </div>
           </div>
           <div className="border-b px-6 border-gray-200 flex justify-between">
-            <button className="px-2 py-2 text-teal-600 border-b-2 border-teal-600 font-medium">
+            <button className="px-2 py-2 cursor-pointer text-teal-600 border-b-2 border-teal-600 font-medium">
               Basic Info
             </button>
             <div className="flex items-center space-x-3">
@@ -115,31 +119,29 @@ export default function AddProductButton() {
           <div className="px-6  overflow-y-auto h-[calc(100%-80px)] ">
             <div>
               <div className="flex pt-8 ">
-                <label className="block w-1/2 text-sm ">
-                  Product Title/Name
-                </label>
+                <label className="block  text-sm ">Product Title/Name</label>
                 <input
                   type="text"
-                  className="w-full border border-gray-200 rounded-md px-3 py-2  focus:outline-none focus:ring-1 focus:ring-teal-500 text-sm"
+                  className="w-[66%] ml-auto border border-gray-200 rounded-md px-3 py-2  focus:outline-none focus:ring-1 focus:ring-teal-500 text-sm"
                   placeholder="Product Title/Name"
                 />
               </div>
               <div className="flex py-6">
-                <label className="block w-1/2 text-sm font-medium">
+                <label className="block  text-sm font-medium">
                   Product Description
                 </label>
                 <textarea
                   rows="4"
-                  className="w-full border border-gray-300 bg-[#f3f4f6] rounded-md px-3 py-2  focus:outline-none focus:ring-1  text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 bg-[#f3f4f6] rounded-md px-3 py-2  focus:outline-none focus:ring-1  text-sm"
                   placeholder="Product Description"
                 ></textarea>
               </div>
               <div className=" flex">
-                <label className="block w-1/2 text-sm font-medium">
+                <label className="block  text-sm font-medium">
                   Product Images
                 </label>
-                <div className="mt-2 w-full border-2  border-dashed border-gray-300 rounded-md flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:border-teal-500 transition">
-                  <p className="p-2 text-3xl text-green-600">
+                <div className="mb-2 w-[66%] ml-auto border-2  border-dashed border-gray-300 rounded-md flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:border-teal-500 transition">
+                  <p className="px-2 py-1 text-3xl text-green-600">
                     <FiUploadCloud />
                   </p>
 
@@ -150,39 +152,39 @@ export default function AddProductButton() {
                 </div>
               </div>
               <div className="flex py-6">
-                <label className="block w-1/2 text-sm ">Product SKU </label>
+                <label className="block text-sm ">Product SKU </label>
                 <input
                   type="text"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2  focus:outline-none   text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 rounded-md px-3 py-2  focus:outline-none   text-sm"
                   placeholder="Product SKU"
                 />
               </div>
               <div className="flex ">
-                <label className="block w-1/2 text-sm ">Product Barcode</label>
+                <label className="block  text-sm ">Product Barcode</label>
                 <input
                   type="text"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2  focus:outline-none text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 rounded-md px-3 py-2  focus:outline-none text-sm"
                   placeholder="Product Barcode"
                 />
               </div>
               <div className="flex py-6">
-                <label className="block w-1/2 text-sm ">Category</label>
+                <label className="block  text-sm ">Category</label>
                 <input
                   type="text"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
                   placeholder="Select Category"
                 />
               </div>
               <div className="flex">
-                <label className="block  w-1/2 text-sm">Default Category</label>
-                <select className="w-full border text-gray-400 border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none placeholder:DefoultCategory ">
+                <label className="block   text-sm">Default Category</label>
+                <select className="w-[66%] ml-auto border text-gray-400 border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none placeholder:DefoultCategory ">
                   <option>Default Category</option>
                   <option>No Options Available</option>
                 </select>
               </div>
               <div className="flex py-6">
-                <label className="block w-1/2 text-sm ">Sale Price</label>
-                <div className="flex items-center w-full border border-gray-300 rounded-md overflow-hidden">
+                <label className="block  text-sm ">Sale Price</label>
+                <div className="flex items-center w-[66%] ml-auto border border-gray-300 rounded-md overflow-hidden">
                   <span className="px-3 text-gray-500 bg-gray-50 border-r h-full items-center flex text-sm border-gray-300">
                     $
                   </span>
@@ -194,8 +196,8 @@ export default function AddProductButton() {
                 </div>
               </div>
               <div className="flex">
-                <label className="block w-1/2 text-sm ">Sale Price</label>
-                <div className="flex items-center w-full border border-gray-300 rounded-md overflow-hidden">
+                <label className="block  text-sm ">Sale Price</label>
+                <div className="flex items-center w-[66%] ml-auto border border-gray-300 rounded-md overflow-hidden">
                   <span className="px-3 text-gray-500 bg-gray-50 border-r h-full items-center flex text-sm border-gray-300">
                     $
                   </span>
@@ -207,40 +209,40 @@ export default function AddProductButton() {
                 </div>
               </div>
               <div className="flex py-6">
-                <label className="block w-1/2 text-sm ">Product Quantity</label>
+                <label className="block  text-sm ">Product Quantity</label>
                 <input
                   type="text"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
                   placeholder="0"
                 />
               </div>
               <div className="flex ">
-                <label className="block w-1/2 text-sm "> Product Slug</label>
+                <label className="block  text-sm "> Product Slug</label>
                 <input
                   type="text"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
+                  className="w-[66%] ml-auto border border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
                   placeholder="Product Slug"
                 />
               </div>
               <div className="flex py-6 pb-10">
-                <label className="block w-1/2 text-sm ">Product Tags</label>
+                <label className="block  text-sm ">Product Tags</label>
                 <input
                   type="text"
-                  className="w-full border bg-gray-100 border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
+                  className="w-[66%] ml-auto border bg-gray-100 border-gray-300 rounded-md px-3 py-2  focus:outline-none  text-sm"
                   placeholder="Product Tag (Write then press enter to add new tag )"
                 />
               </div>
             </div>
           </div>
 
-          <footer className=" flex justify-end gap-6 px-6 py-6 text-sm bg-[#f9fafb]">
+          <footer className=" flex justify-center gap-6  px-6 py-6 text-sm bg-[#f9fafb]">
             <button
               onClick={() => setOpen(false)}
-              className=" py-3 border border-gray-200 w-full rounded-md hover:bg-white bg-gray-100"
+              className="cursor-pointer py-3 max-w-[630px] border border-gray-200 w-full rounded-md hover:bg-white bg-gray-100"
             >
               Cancel
             </button>
-            <button className=" py-3 w-full bg-[#10b77f] text-white rounded-md hover:bg-teal-600">
+            <button className="cursor-pointer max-w-[630px] py-3 w-full bg-[#10b77f] text-white rounded-md hover:bg-teal-600">
               Add Product
             </button>
           </footer>

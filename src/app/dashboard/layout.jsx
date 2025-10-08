@@ -24,8 +24,8 @@ export default function DashboardLayout({ children }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-lg">Loading...</div>
+      <div className="p-10">
+        <div className="text-xl">Loading...</div>
       </div>
     );
   }

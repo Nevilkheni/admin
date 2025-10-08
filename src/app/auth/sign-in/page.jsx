@@ -26,7 +26,7 @@ export default function Signin() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
+    <div className="flex items-center justify-center min-h-screen text-black bg-gray-50">
       <div className="flex bg-white shadow-xl rounded-lg overflow-hidden max-w-[800px] w-full">
         <div className="hidden md:block md:w-1/2">
           <img
